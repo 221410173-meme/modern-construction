@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Modern Construction – Project Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; background: #fff; font-size: 14px; line-height: 1.7; }
+
+  /* ── Cover page ── */
+  .cover {
+    height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff; page-break-after: always;
+  }
+  .cover h1 { font-size: 36px; margin-bottom: 12px; letter-spacing: 1px; }
+  .cover h2 { font-size: 20px; font-weight: 400; color: #e0c4a0; margin-bottom: 40px; }
+  .cover .badge { background: #c17b3f; color: #fff; padding: 8px 24px; border-radius: 20px; font-size: 13px; margin-bottom: 50px; }
+  .cover table { color: #fff; border-collapse: collapse; margin: 0 auto 30px; }
+  .cover table td { padding: 6px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .cover table td:first-child { color: #e0c4a0; font-weight: 600; }
+  .cover .date { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 20px; }
+
+  /* ── Content ── */
+  .content { max-width: 820px; margin: 0 auto; padding: 40px 40px 60px; }
+
+  h1.section { font-size: 26px; color: #0f3460; border-bottom: 3px solid #c17b3f;
+    padding-bottom: 10px; margin: 40px 0 20px; }
+  h2.req { font-size: 19px; color: #1a1a2e; margin: 30px 0 12px;
+    padding: 10px 16px; background: #f0f4ff; border-left: 4px solid #0f3460; border-radius: 0 8px 8px 0; }
+  h3 { font-size: 15px; color: #c17b3f; margin: 20px 0 8px; font-weight: 700; }
+
+  p { margin-bottom: 12px; color: #333; }
+
+  /* ── Code blocks ── */
+  pre {
+    background: #1e1e2e; color: #cdd6f4; border-radius: 10px;
+    padding: 16px 20px; overflow-x: auto; font-size: 12.5px;
+    line-height: 1.6; margin: 14px 0 20px; border: 1px solid #313244;
+  }
+  code { font-family: 'Consolas', 'Courier New', monospace; }
+  .kw  { color: #cba6f7; } /* keyword   */
+  .an  { color: #a6e3a1; } /* annotation*/
+  .st  { color: #f38ba8; } /* string    */
+  .cm  { color: #6c7086; font-style: italic; } /* comment */
+  .tp  { color: #89dceb; } /* type      */
+  .num { color: #fab387; } /* number    */
+
+  /* ── Tables ── */
+  table.info { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 13px; }
+  table.info th { background: #0f3460; color: #fff; padding: 10px 14px; text-align: left; }
+  table.info td { padding: 9px 14px; border-bottom: 1px solid #e8e8f0; }
+  table.info tr:nth-child(even) td { background: #f7f8fc; }
+  .tag { display: inline-block; background: #c17b3f; color: #fff; border-radius: 12px;
+    padding: 2px 10px; font-size: 11px; font-weight: 700; margin-left: 6px; }
+  .tag.green { background: #4a7c59; }
+  .tag.blue  { background: #3a6080; }
+
+  /* ── Callout boxes ── */
+  .box { border-radius: 10px; padding: 14px 18px; margin: 16px 0; font-size: 13px; }
+  .box.info  { background: #e8eff5; border-left: 4px solid #3a6080; }
+  .box.tip   { background: #eaf2ec; border-left: 4px solid #4a7c59; }
+  .box.warn  { background: #fdf5e0; border-left: 4px solid #9a7b2e; }
+
+  /* ── Architecture diagram ── */
+  .arch { background: #1e1e2e; color: #cdd6f4; border-radius: 12px; padding: 24px 28px;
+    font-family: 'Consolas', monospace; font-size: 12px; line-height: 1.9; margin: 20px 0; }
+
+  /* ── Print ── */
+  @media print {
+    .cover { height: 100vh; }
+    h1.section { page-break-before: always; }
+    pre, .arch { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════ COVER -->
+<div class="cover">
+  <div class="badge">Object-Oriented Systems Design – Part 2</div>
+  <h1>Modern Construction</h1>
+  <h2>Material Inventory System<br>Java Spring Boot Integration Report</h2>
+  <table>
+    <tr><td>Members</td><td>Maysam Almalah &nbsp;|&nbsp; Norah Alothman &nbsp;|&nbsp; Daniyah Alotaibi</td></tr>
+    <tr><td>Backend</td><td>Java 8 &nbsp;·&nbsp; Spring Boot 2.7 &nbsp;·&nbsp; H2 Embedded Database</td></tr>
+    <tr><td>Frontend</td><td>React 18 &nbsp;·&nbsp; Vite &nbsp;·&nbsp; JavaScript fetch() API</td></tr>
+    <tr><td>Server Port</td><td>http://localhost:8080</td></tr>
+  </table>
+  <div class="date">May 2026</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ CONTENT -->
+<div class="content">
+
+<!-- ── Overview ── -->
+<h1 class="section">Project Overview</h1>
+<p>
+  This project extends the first part (a React-only frontend) by adding a
+  <strong>Java Spring Boot REST server</strong> backed by an <strong>H2 embedded database</strong>.
+  The React app no longer stores data in local state — every Create, Read, Update,
+  and Delete operation now makes an HTTP request to the Spring server, which
+  persists the data in memory using JPA/Hibernate.
+</p>
+
+<div class="arch">
+┌─────────────────────┐      HTTP/JSON fetch()     ┌──────────────────────────────┐
+│   React Frontend     │  ──────────────────────▶  │   Spring Boot Server          │
+│   localhost:5174     │  ◀──────────────────────  │   localhost:8080              │
+└─────────────────────┘                            │                               │
+                                                   │   MaterialController.java     │
+        ┌──────────────────┐                       │   ● GET  /api/materials       │
+        │ MaterialClient   │                       │   ● GET  /api/materials/{id}  │
+        │ (Java HTTP demo) │ ─────────────────────▶│   ● POST /api/materials       │
+        │ HttpURLConnection│                       │   ● PUT  /api/materials/{id}  │
+        └──────────────────┘                       │   ● DELETE /api/materials/{id}│
+                                                   └──────────────┬───────────────┘
+                                                                  │  Spring Data JPA
+                                                   ┌──────────────▼───────────────┐
+                                                   │   H2 Embedded Database        │
+                                                   │   20 materials pre-loaded     │
+                                                   │   jdbc:h2:mem:constructiondb  │
+                                                   └──────────────────────────────┘
+</div>
+
+<table class="info">
+  <tr><th>File</th><th>Role</th></tr>
+  <tr><td><code>ConstructionApplication.java</code></td><td>Spring Boot main class – starts the server</td></tr>
+  <tr><td><code>Material.java</code></td><td>JPA Entity – maps to the <code>MATERIALS</code> table</td></tr>
+  <tr><td><code>MaterialRepository.java</code></td><td>Spring Data JPA – database access layer</td></tr>
+  <tr><td><code>MaterialController.java</code></td><td>REST Controller – handles all HTTP endpoints</td></tr>
+  <tr><td><code>application.properties</code></td><td>Server config, H2 datasource settings</td></tr>
+  <tr><td><code>data.sql</code></td><td>Seeds 20 materials into the database on startup</td></tr>
+  <tr><td><code>MaterialClient.java</code></td><td>Standalone Java HTTP client demo</td></tr>
+  <tr><td><code>App.jsx</code> (React)</td><td>Frontend – calls the Spring API with fetch()</td></tr>
+</table>
+
+<!-- ════════════════ REQUIREMENT 1 ════════════════ -->
+<h1 class="section">Requirement 1 – Java Application Connecting to a Spring Server</h1>
+
+<h2 class="req">What it means</h2>
+<p>
+  The Java application must be able to communicate with the Spring server over HTTP.
+  We satisfy this in <strong>two ways</strong>:
+</p>
+<ul style="margin:0 0 16px 24px; color:#333;">
+  <li style="margin-bottom:6px"><strong>React frontend</strong> uses the browser's built-in <code>fetch()</code> API to call the Spring server</li>
+  <li style="margin-bottom:6px"><strong>MaterialClient.java</strong> uses Java's <code>java.net.HttpURLConnection</code> to make HTTP requests from a pure Java program</li>
+</ul>
+
+<h3>ConstructionApplication.java – Starting the Spring Server</h3>
+<pre><code><span class="kw">package</span> com.construction;
+
+<span class="kw">import</span> org.springframework.boot.SpringApplication;
+<span class="kw">import</span> org.springframework.boot.autoconfigure.SpringBootApplication;
+
+<span class="an">@SpringBootApplication</span>   <span class="cm">// enables auto-config, component scan, and JPA</span>
+<span class="kw">public class</span> <span class="tp">ConstructionApplication</span> {
+    <span class="kw">public static void</span> main(<span class="tp">String</span>[] args) {
+        SpringApplication.run(<span class="tp">ConstructionApplication</span>.<span class="kw">class</span>, args);
+        <span class="cm">// server starts on port 8080 — ready to accept HTTP requests</span>
+    }
+}</code></pre>
+
+<h3>application.properties – Server Configuration</h3>
+<pre><code><span class="cm"># Embedded H2 database (no external DB needed)</span>
+spring.datasource.url=jdbc:h2:mem:constructiondb;DB_CLOSE_DELAY=-1
+spring.datasource.username=sa
+spring.datasource.password=
+
+<span class="cm"># JPA / Hibernate settings</span>
+spring.jpa.hibernate.ddl-auto=create-drop   <span class="cm"># creates tables on start, drops on stop</span>
+spring.jpa.defer-datasource-initialization=true
+
+<span class="cm"># Run data.sql to seed 20 materials on every start</span>
+spring.sql.init.mode=always
+
+<span class="cm"># H2 web console (for visualising the database)</span>
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+<span class="cm"># API runs on port 8080</span>
+server.port=8080</code></pre>
+
+<h3>MaterialClient.java – Java HTTP Client (HttpURLConnection)</h3>
+<pre><code><span class="cm">// Opens a real HTTP connection to the Spring server using standard Java</span>
+<span class="tp">HttpURLConnection</span> conn = (<span class="tp">HttpURLConnection</span>) <span class="kw">new</span> <span class="tp">URL</span>(<span class="st">"http://localhost:8080/api/materials/MAT-001"</span>).openConnection();
+conn.setRequestMethod(<span class="st">"GET"</span>);
+conn.setRequestProperty(<span class="st">"Accept"</span>, <span class="st">"application/json"</span>);
+
+<span class="cm">// Read the response from the server</span>
+<span class="tp">InputStream</span> is = conn.getInputStream();
+<span class="tp">ByteArrayOutputStream</span> buf = <span class="kw">new</span> <span class="tp">ByteArrayOutputStream</span>();
+<span class="kw">byte</span>[] chunk = <span class="kw">new byte</span>[<span class="num">4096</span>];
+<span class="kw">int</span> n;
+<span class="kw">while</span> ((n = is.read(chunk)) != -<span class="num">1</span>) buf.write(chunk, <span class="num">0</span>, n);
+<span class="tp">String</span> response = buf.toString(<span class="st">"UTF-8"</span>);
+<span class="cm">// response = {"id":"MAT-001","name":"Portland Cement", ...}</span></code></pre>
+
+<h3>React App.jsx – Frontend Connection</h3>
+<pre><code><span class="cm">// The API base URL — all fetch() calls go to the Spring server</span>
+<span class="kw">const</span> API = <span class="st">"http://localhost:8080/api/materials"</span>;
+
+<span class="cm">// Load all materials when the page first opens</span>
+useEffect(() => {
+  fetch(API)
+    .then(r => r.json())
+    .then(data => setMaterials(data));  <span class="cm">// data comes from Spring/H2</span>
+}, []);</code></pre>
+
+<div class="box tip">
+  <strong>Key Point:</strong> The Spring server listens on <code>port 8080</code>.
+  Both the React app (via <code>fetch()</code>) and <code>MaterialClient.java</code>
+  (via <code>HttpURLConnection</code>) connect to this same server over HTTP.
+</div>
+
+
+<!-- ════════════════ REQUIREMENT 2 ════════════════ -->
+<h1 class="section">Requirement 2 – POST Request to Add Items to the Embedded Database</h1>
+
+<h2 class="req">What it means</h2>
+<p>
+  The server must accept HTTP POST requests containing item data (as JSON),
+  generate a unique ID, and save the item permanently into the H2 embedded database.
+</p>
+
+<h3>Material.java – The Database Entity</h3>
+<pre><code><span class="an">@Entity</span>               <span class="cm">// tells JPA to create a database table for this class</span>
+<span class="an">@Table</span>(name = <span class="st">"materials"</span>)
+<span class="kw">public class</span> <span class="tp">Material</span> {
+
+    <span class="an">@Id</span>               <span class="cm">// this is the primary key</span>
+    <span class="kw">private</span> <span class="tp">String</span> id;            <span class="cm">// e.g. "MAT-021"</span>
+
+    <span class="an">@Column</span>(nullable = <span class="kw">false</span>)
+    <span class="kw">private</span> <span class="tp">String</span> name;
+    <span class="kw">private</span> <span class="tp">String</span> category;
+    <span class="kw">private</span> <span class="tp">Integer</span> quantity;
+    <span class="kw">private</span> <span class="tp">String</span> unit;
+    <span class="kw">private</span> <span class="tp">String</span> supplier;
+    <span class="kw">private</span> <span class="tp">String</span> site;
+    <span class="kw">private</span> <span class="tp">String</span> status;
+
+    <span class="an">@Column</span>(name = <span class="st">"added_at"</span>)
+    <span class="kw">private</span> <span class="tp">String</span> addedAt;
+
+    <span class="cm">// getters and setters ...</span>
+}</code></pre>
+
+<h3>MaterialController.java – The POST Endpoint</h3>
+<pre><code><span class="cm">// Counter starts at 20 (seed data goes MAT-001 to MAT-020)</span>
+<span class="kw">private static final</span> <span class="tp">AtomicInteger</span> idCounter = <span class="kw">new</span> <span class="tp">AtomicInteger</span>(<span class="num">20</span>);
+
+<span class="an">@PostMapping</span>                        <span class="cm">// handles: POST /api/materials</span>
+<span class="kw">public</span> <span class="tp">ResponseEntity</span>&lt;<span class="tp">Material</span>&gt; create(<span class="an">@RequestBody</span> <span class="tp">Material</span> material) {
+
+    <span class="cm">// 1. Generate unique ID: MAT-021, MAT-022, ...</span>
+    <span class="tp">String</span> newId = <span class="tp">String</span>.format(<span class="st">"MAT-%03d"</span>, idCounter.incrementAndGet());
+    material.setId(newId);
+
+    <span class="cm">// 2. Set today's date if not provided</span>
+    <span class="kw">if</span> (material.getAddedAt() == <span class="kw">null</span> || material.getAddedAt().trim().isEmpty()) {
+        material.setAddedAt(<span class="tp">LocalDate</span>.now().toString());
+    }
+
+    <span class="cm">// 3. Save to H2 embedded database via JPA</span>
+    <span class="tp">Material</span> saved = repo.save(material);
+
+    <span class="cm">// 4. Return 201 Created with the saved object</span>
+    <span class="kw">return</span> <span class="tp">ResponseEntity</span>.status(<span class="tp">HttpStatus</span>.CREATED).body(saved);
+}</code></pre>
+
+<h3>Example: POST Request &amp; Response</h3>
+<pre><code><span class="cm">// Request</span>
+POST http://localhost:8080/api/materials
+Content-Type: application/json
+
+{
+  <span class="st">"name"</span>:     <span class="st">"Safety Helmet"</span>,
+  <span class="st">"category"</span>: <span class="st">"Safety"</span>,
+  <span class="st">"quantity"</span>: <span class="num">50</span>,
+  <span class="st">"unit"</span>:     <span class="st">"Pieces"</span>,
+  <span class="st">"supplier"</span>: <span class="st">"SafeGuard KSA"</span>,
+  <span class="st">"site"</span>:     <span class="st">"Site Office"</span>,
+  <span class="st">"status"</span>:   <span class="st">"In Stock"</span>
+}
+
+<span class="cm">// Response – 201 Created</span>
+{
+  <span class="st">"id"</span>:       <span class="st">"MAT-021"</span>,       <span class="cm">← server-generated ID</span>
+  <span class="st">"name"</span>:     <span class="st">"Safety Helmet"</span>,
+  <span class="st">"category"</span>: <span class="st">"Safety"</span>,
+  <span class="st">"quantity"</span>: <span class="num">50</span>,
+  <span class="st">"addedAt"</span>:  <span class="st">"2026-05-05"</span>    <span class="cm">← server-generated date</span>
+}</code></pre>
+
+<h3>React frontend – POST call</h3>
+<pre><code><span class="kw">const</span> handleAdd = (data) => {
+  fetch(API, {
+    method:  <span class="st">"POST"</span>,
+    headers: { <span class="st">"Content-Type"</span>: <span class="st">"application/json"</span> },
+    body:    JSON.stringify(data),   <span class="cm">// convert form data to JSON</span>
+  })
+    .then(r => r.json())
+    .then(saved => {
+      setMaterials(m => [...m, saved]);   <span class="cm">// add server response to UI</span>
+      toast(<span class="st">`"${saved.name}" added to inventory`</span>);
+    });
+};</code></pre>
+
+<div class="box info">
+  <strong>Embedded Database:</strong> H2 runs <em>inside</em> the Spring application —
+  no separate database server is needed. The table <code>MATERIALS</code> is created
+  automatically by Hibernate when the server starts, and <code>data.sql</code> inserts
+  20 seed items. The database lives entirely in memory and resets on restart.
+</div>
+
+
+<!-- ════════════════ REQUIREMENT 3 ════════════════ -->
+<h1 class="section">Requirement 3 – GET Request to Search for Items by ID</h1>
+
+<h2 class="req">What it means</h2>
+<p>
+  The server must accept a GET request with a specific item ID in the URL and return
+  only that item. If the ID does not exist, it should return a 404 Not Found response.
+</p>
+
+<h3>MaterialController.java – The GET by ID Endpoint</h3>
+<pre><code><span class="an">@GetMapping</span>(<span class="st">"/{id}"</span>)            <span class="cm">// handles: GET /api/materials/MAT-001</span>
+<span class="kw">public</span> <span class="tp">ResponseEntity</span>&lt;<span class="tp">Material</span>&gt; getById(<span class="an">@PathVariable</span>(<span class="st">"id"</span>) <span class="tp">String</span> id) {
+
+    <span class="cm">// Ask the database: does a material with this ID exist?</span>
+    <span class="tp">Optional</span>&lt;<span class="tp">Material</span>&gt; found = repo.findById(id);
+
+    <span class="kw">if</span> (!found.isPresent()) {
+        <span class="cm">// ID not found → return 404 Not Found</span>
+        <span class="kw">return</span> <span class="tp">ResponseEntity</span>.status(<span class="tp">HttpStatus</span>.NOT_FOUND).build();
+    }
+
+    <span class="cm">// ID found → return 200 OK with the material as JSON</span>
+    <span class="kw">return</span> <span class="tp">ResponseEntity</span>.ok(found.get());
+}</code></pre>
+
+<h3>Example: GET by ID</h3>
+<pre><code><span class="cm">// Request</span>
+GET http://localhost:8080/api/materials/MAT-001
+
+<span class="cm">// Response – 200 OK</span>
+{
+  <span class="st">"id"</span>:       <span class="st">"MAT-001"</span>,
+  <span class="st">"name"</span>:     <span class="st">"Portland Cement"</span>,
+  <span class="st">"category"</span>: <span class="st">"Binding"</span>,
+  <span class="st">"quantity"</span>: <span class="num">500</span>,
+  <span class="st">"unit"</span>:     <span class="st">"Bags"</span>,
+  <span class="st">"supplier"</span>: <span class="st">"LafargeHolcim"</span>,
+  <span class="st">"site"</span>:     <span class="st">"Block A – Foundation"</span>,
+  <span class="st">"status"</span>:   <span class="st">"In Stock"</span>,
+  <span class="st">"addedAt"</span>:  <span class="st">"2026-01-15"</span>
+}
+
+<span class="cm">// Request for an ID that does not exist</span>
+GET http://localhost:8080/api/materials/MAT-999
+
+<span class="cm">// Response – 404 Not Found</span></code></pre>
+
+<h3>MaterialRepository.java – How the Database Is Queried</h3>
+<pre><code><span class="an">@Repository</span>
+<span class="kw">public interface</span> <span class="tp">MaterialRepository</span> <span class="kw">extends</span> <span class="tp">JpaRepository</span>&lt;<span class="tp">Material</span>, <span class="tp">String</span>&gt; {
+    <span class="cm">// findById(id) is inherited from JpaRepository for free</span>
+    <span class="cm">// Spring Data generates the SQL: SELECT * FROM materials WHERE id = ?</span>
+
+    <span class="tp">List</span>&lt;<span class="tp">Material</span>&gt; findByCategory(<span class="tp">String</span> category);
+    <span class="cm">// Spring Data generates: SELECT * FROM materials WHERE category = ?</span>
+}</code></pre>
+
+<div class="box tip">
+  <strong>How <code>@PathVariable</code> works:</strong> When a request comes in for
+  <code>/api/materials/MAT-001</code>, Spring extracts <code>MAT-001</code> from the URL
+  and passes it as the <code>id</code> parameter to the method.
+  The <code>repo.findById(id)</code> call then translates to the SQL query
+  <code>SELECT * FROM materials WHERE id = 'MAT-001'</code>.
+</div>
+
+
+<!-- ════════════════ REQUIREMENT 4 ════════════════ -->
+<h1 class="section">Requirement 4 – One Other HTTP Method (DELETE)</h1>
+
+<h2 class="req">What it means</h2>
+<p>
+  Beyond POST and GET, the server implements an additional HTTP method.
+  We chose <strong>DELETE</strong> to remove a material by its ID,
+  and also added <strong>PUT</strong> for updating an existing material.
+</p>
+
+<h3>MaterialController.java – DELETE Endpoint</h3>
+<pre><code><span class="an">@DeleteMapping</span>(<span class="st">"/{id}"</span>)       <span class="cm">// handles: DELETE /api/materials/MAT-021</span>
+<span class="kw">public</span> <span class="tp">ResponseEntity</span>&lt;<span class="tp">Void</span>&gt; delete(<span class="an">@PathVariable</span>(<span class="st">"id"</span>) <span class="tp">String</span> id) {
+
+    <span class="cm">// Check if the material exists before trying to delete</span>
+    <span class="kw">if</span> (!repo.existsById(id)) {
+        <span class="kw">return new</span> <span class="tp">ResponseEntity</span>&lt;<span class="tp">Void</span>&gt;(<span class="tp">HttpStatus</span>.NOT_FOUND);
+    }
+
+    <span class="cm">// Remove from the H2 database</span>
+    repo.deleteById(id);
+
+    <span class="cm">// Return 204 No Content (success, nothing to return)</span>
+    <span class="kw">return new</span> <span class="tp">ResponseEntity</span>&lt;<span class="tp">Void</span>&gt;(<span class="tp">HttpStatus</span>.NO_CONTENT);
+}</code></pre>
+
+<h3>MaterialController.java – PUT Endpoint (bonus)</h3>
+<pre><code><span class="an">@PutMapping</span>(<span class="st">"/{id}"</span>)           <span class="cm">// handles: PUT /api/materials/MAT-001</span>
+<span class="kw">public</span> <span class="tp">ResponseEntity</span>&lt;<span class="tp">Material</span>&gt; update(<span class="an">@PathVariable</span>(<span class="st">"id"</span>) <span class="tp">String</span> id,
+                                         <span class="an">@RequestBody</span> <span class="tp">Material</span> material) {
+    <span class="kw">if</span> (!repo.existsById(id)) {
+        <span class="kw">return</span> <span class="tp">ResponseEntity</span>.status(<span class="tp">HttpStatus</span>.NOT_FOUND).build();
+    }
+    material.setId(id);                  <span class="cm">// ensure ID stays the same</span>
+    <span class="kw">return</span> <span class="tp">ResponseEntity</span>.ok(repo.save(material));  <span class="cm">// save and return updated</span>
+}</code></pre>
+
+<h3>Example: DELETE Request</h3>
+<pre><code><span class="cm">// Request</span>
+DELETE http://localhost:8080/api/materials/MAT-021
+
+<span class="cm">// Response – 204 No Content (deleted successfully)</span>
+<span class="cm">// (empty body — nothing to return after deletion)</span>
+
+<span class="cm">// Verify deletion:</span>
+GET http://localhost:8080/api/materials/MAT-021
+<span class="cm">// Response – 404 Not Found</span></code></pre>
+
+<h3>React frontend – DELETE call</h3>
+<pre><code><span class="kw">const</span> handleDeleteConfirm = () => {
+  <span class="kw">const</span> target = confirm;
+  fetch(<span class="st">`${API}/${target.id}`</span>, { method: <span class="st">"DELETE"</span> })
+    .then(() => {
+      setMaterials(m => m.filter(x => x.id !== target.id));  <span class="cm">// remove from UI</span>
+      toast(<span class="st">`"${target.name}" removed`</span>, <span class="st">"error"</span>);
+    });
+};</code></pre>
+
+<table class="info">
+  <tr><th>HTTP Method</th><th>Endpoint</th><th>HTTP Status</th><th>Purpose</th></tr>
+  <tr><td><strong>GET</strong></td><td><code>/api/materials</code></td><td>200 OK</td><td>Get all materials</td></tr>
+  <tr><td><strong>GET</strong></td><td><code>/api/materials/{id}</code></td><td>200 OK / 404</td><td>Search by ID <span class="tag blue">Req 3</span></td></tr>
+  <tr><td><strong>GET</strong></td><td><code>/api/materials/category/{cat}</code></td><td>200 OK</td><td>Filter by category</td></tr>
+  <tr><td><strong>POST</strong></td><td><code>/api/materials</code></td><td>201 Created</td><td>Add new material <span class="tag">Req 2</span></td></tr>
+  <tr><td><strong>PUT</strong></td><td><code>/api/materials/{id}</code></td><td>200 OK / 404</td><td>Update material</td></tr>
+  <tr><td><strong>DELETE</strong></td><td><code>/api/materials/{id}</code></td><td>204 No Content / 404</td><td>Remove material <span class="tag green">Req 4</span></td></tr>
+</table>
+
+<!-- ════════════════ HOW TO RUN ════════════════ -->
+<h1 class="section">How to Run the Project</h1>
+
+<h3>Step 1 – Start the Spring Server</h3>
+<pre><code><span class="cm"># Double-click start-server.cmd (no commands needed)</span>
+<span class="cm"># OR in terminal:</span>
+cd spring-server
+.\mvnw.cmd clean package <span class="st">"-Dmaven.test.skip=true"</span>
+<span class="st">"C:\Program Files\Java\jdk1.8.0_111\bin\java.exe"</span> -jar target\construction-server-0.0.1-SNAPSHOT.jar</code></pre>
+
+<h3>Step 2 – Start the React Frontend</h3>
+<pre><code><span class="cm"># Double-click start-frontend.cmd (no commands needed)</span>
+<span class="cm"># OR in terminal:</span>
+cd moden-construction\moden-construction
+npm run dev</code></pre>
+
+<h3>Step 3 – Open the Application</h3>
+<pre><code>React App    →  http://localhost:5174
+Spring API   →  http://localhost:8080/api/materials
+H2 Console   →  http://localhost:8080/h2-console
+               JDBC URL: jdbc:h2:mem:constructiondb
+               Username: sa  |  Password: (empty)</code></pre>
+
+<div class="box warn">
+  <strong>Important:</strong> Always start the Spring server <em>before</em> opening the React app.
+  If the server is not running, the React app will fall back to showing the original
+  20 seed materials from local state, but no changes will be saved.
+</div>
+
+<!-- ════════════════ SUMMARY ════════════════ -->
+<h1 class="section">Summary</h1>
+<table class="info">
+  <tr><th>Requirement</th><th>How We Satisfied It</th><th>Key File</th></tr>
+  <tr>
+    <td>1 – Connect to Spring server</td>
+    <td>React uses <code>fetch()</code>; Java demo uses <code>HttpURLConnection</code></td>
+    <td><code>App.jsx</code>, <code>MaterialClient.java</code></td>
+  </tr>
+  <tr>
+    <td>2 – POST to add items</td>
+    <td><code>@PostMapping</code> saves to H2 via JPA, returns 201 Created</td>
+    <td><code>MaterialController.java</code></td>
+  </tr>
+  <tr>
+    <td>3 – GET to search by ID</td>
+    <td><code>@GetMapping("/{id}")</code> with <code>@PathVariable</code>, returns 404 if not found</td>
+    <td><code>MaterialController.java</code></td>
+  </tr>
+  <tr>
+    <td>4 – One other HTTP method</td>
+    <td><code>@DeleteMapping("/{id}")</code> removes material, returns 204 No Content</td>
+    <td><code>MaterialController.java</code></td>
+  </tr>
+</table>
+
+<br><br>
+<p style="text-align:center; color:#999; font-size:12px;">
+  Modern Construction – Material Inventory System &nbsp;·&nbsp; Part 2: Spring Boot Integration &nbsp;·&nbsp; May 2026
+</p>
+
+</div>
+</body>
+</html>
